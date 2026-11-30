@@ -6,7 +6,7 @@ export const COUNCILS = {
   wigan: {
     name: "Wigan",
     site: "https://www.wigan.gov.uk/",
-    ink: "#1f3d36", soft: "#e4ebe6",
+    ink: "#16302a", soft: "#e4ebe6",
     art: "art/wigan.jpg",
     artAlt: "Trencherfield Mill and its chimney above the Leeds and Liverpool Canal at Wigan Pier, with a narrowboat moored in front",
     artTitle: "The canal at Wigan Pier",
@@ -31,7 +31,7 @@ export const COUNCILS = {
   bury: {
     name: "Bury",
     site: "https://www.bury.gov.uk/",
-    ink: "#1d3557", soft: "#e2e8f0",
+    ink: "#142640", soft: "#e2e8f0",
     art: "art/bury.jpg", artPosition: "right center",
     artAlt: "Holcombe Hill with Peel Tower on its summit, above the rooftops of the valley",
     artTitle: "Holcombe Hill from Bury",
