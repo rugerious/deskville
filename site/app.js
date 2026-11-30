@@ -3,6 +3,7 @@
 // out of this page (Cognito's own session makes signing back in quick).
 import { COUNCILS, SERVICES, councilForHost } from "./councils.js";
 import { CONFIG } from "./config.js";
+import { openMenu } from "./nav.js";
 
 const slug = councilForHost(location.hostname);
 const council = COUNCILS[slug];
@@ -142,7 +143,7 @@ async function ask(event) {
   const question = $("q").value.trim();
   if (question.length < 3) { setStatus("Write your question first.", "error"); $("q").focus(); return; }
   if (!online) { render(); return; }
-  if (!idToken) { setStatus(`Sign in with a ${council.name} demo account first. Your question stays in the box.`, "error"); $("signin").focus(); return; }
+  if (!idToken) { setStatus(`Sign in with a ${council.name} demo account first. Your question stays in the box.`, "error"); openMenu(); $("signin").focus(); return; }
   $("send").disabled = true;
   setStatus("Looking it up in the council's pages…");
   try {

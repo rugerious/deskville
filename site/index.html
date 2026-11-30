@@ -8,21 +8,36 @@
 <title>Deskville: your town's front desk (unofficial demo)</title>
 <meta name="description" content="An unofficial demonstration: ask everyday council questions and get answers with their sources.">
 <link rel="stylesheet" href="style.css">
+<link rel="modulepreload" href="nav.js">
 <link rel="preload" href="fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script type="module" src="app.js"></script>
 </head>
 <body id="top">
 
-<header class="bar">
-  <a class="wordmark" href="./"><span class="word">deskville<span class="dot">.</span></span><span class="town" data-council-name></span></a>
-  <nav class="nav" aria-label="On this page">
-    <a href="#top" aria-current="page">Home</a><a href="#services">Services</a><a href="#how">How it works</a><a data-council-site href="#">Council website</a>
-  </nav>
-  <div class="who">
-    <span id="who" class="who-name" hidden></span>
-    <button id="signin" class="btn btn-line" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3 18c.6-4 3.4-6 7-6s6.4 2 7 6"/></svg>Sign in</button>
-    <button id="signout" class="btn btn-line" type="button" hidden>Sign out</button>
+<a class="skip" href="#ask">Skip to the question box</a>
+
+<header class="masthead" id="masthead">
+  <div class="bar">
+    <a class="wordmark" href="./"><span class="word">deskville<span class="dot">.</span></span><span class="town" data-council-name></span></a>
+    <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="menu-bars" d="M4 7h16M4 12h16M4 17h16"/><path class="menu-x" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span>
+    </button>
+    <div class="menu" id="menu">
+      <nav class="nav" aria-label="Main">
+        <ul>
+          <li><a href="#ask" data-spy="ask">Ask a question</a></li>
+          <li><a href="#services" data-spy="services">Services</a></li>
+          <li><a href="#how" data-spy="how">How it works</a></li>
+          <li><a class="nav-out" data-council-site href="#">Council website<svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8 4H4v12h12v-4M11 3h6v6M17 3l-8 8"/></svg></a></li>
+        </ul>
+      </nav>
+      <div class="who">
+        <span id="who" class="who-name" hidden></span>
+        <button id="signin" class="btn btn-line" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.5"/><path d="M3 18c.6-4 3.4-6 7-6s6.4 2 7 6"/></svg>Sign in</button>
+        <button id="signout" class="btn btn-line" type="button" hidden>Sign out</button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -87,8 +102,16 @@
   <div class="foot-inner">
     <span class="wordmark wordmark-foot"><span class="word">deskville<span class="dot">.</span></span><span class="town" data-council-name></span></span>
     <p>Unofficial demonstration. Not a <span data-council-name></span> Council website.</p>
-    <a data-council-site href="#">The council's website</a>
-    <a href="https://github.com/rugerious/deskville/tree/main/content">Sources</a>
+    <nav class="foot-nav" aria-label="Footer">
+      <ul>
+        <li><a href="#ask">Ask a question</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a data-council-site href="#">The council's website</a></li>
+        <li><a href="https://github.com/rugerious/deskville/tree/main/content">Sources</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
     <svg id="skyline" class="skyline" viewBox="0 0 380 74" aria-hidden="true" focusable="false"></svg>
   </div>
 </footer>
