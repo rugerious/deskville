@@ -1,6 +1,6 @@
 # Deskville API image (layer 5.2, D36). Built natively on an ARM runner for
 # Graviton (Fargate ARM64). Base from ECR Public's mirror of the official image.
-FROM public.ecr.aws/docker/library/python:3.13-slim-bookworm
+FROM public.ecr.aws/docker/library/python:3.15-slim-bookworm
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
